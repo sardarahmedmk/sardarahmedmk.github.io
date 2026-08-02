@@ -3,237 +3,335 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sardar Ahmed — Writer, Editor &amp; AI Trainer</title>
+<title>Sardar Ahmed — Lab Instructor, BS FinTech &amp; Software Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1F3A5F;
-    --paper:#FAF8F2;
-    --paper-dim:#F1EDE3;
-    --charcoal:#22201C;
-    --slate:#5B5850;
-    --mark:#A23328;
-    --rule:#D9D3C2;
+    --paper:#F3F4EE;
+    --grid:#D7DEE6;
+    --ink:#13294B;
+    --charcoal:#1C1E22;
+    --slate:#5B6472;
+    --accent:#D98F1E;
+    --accent-soft:rgba(217,143,30,0.16);
+    --line:#C7CEC1;
+    --card:#FFFFFF;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
-  body{
-    background:var(--paper);
-    color:var(--charcoal);
-    font-family:'Inter',sans-serif;
-    line-height:1.6;
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
   }
-  ::selection{ background:var(--mark); color:var(--paper); }
+  body{
+    background:
+      repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 44px),
+      var(--paper);
+    background-attachment:fixed;
+    color:var(--charcoal);
+    font-family:'Public Sans',sans-serif;
+    line-height:1.65;
+  }
+  ::selection{ background:var(--accent); color:var(--ink); }
+  a{ color:inherit; }
+  .wrap{ max-width:1000px; margin:0 auto; padding:0 28px; }
 
-  a{color:inherit;}
+  .mono{ font-family:'IBM Plex Mono',monospace; }
 
-  .wrap{ max-width:960px; margin:0 auto; padding:0 28px; }
+  /* ---------- reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
 
   /* ---------- NAV ---------- */
   header{
     position:sticky; top:0; z-index:50;
-    background:rgba(250,248,242,0.92);
+    background:rgba(243,244,238,0.9);
     backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--rule);
+    border-bottom:1px solid var(--ink);
   }
   nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
   .brand{
-    font-family:'Lora',serif; font-weight:700; font-size:19px; letter-spacing:0.01em;
+    font-family:'Fraunces',serif; font-weight:600; font-size:19px; letter-spacing:0.01em;
+    display:flex; align-items:center; gap:10px;
   }
-  .brand span{ color:var(--mark); }
-  .navlinks{ display:flex; gap:26px; font-size:13px; letter-spacing:0.04em; text-transform:uppercase; }
-  .navlinks a{ text-decoration:none; color:var(--slate); position:relative; }
+  .brand .dot{ width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block; }
+  .navlinks{ display:flex; align-items:center; gap:24px; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; }
+  .navlinks a{ text-decoration:none; color:var(--slate); font-family:'IBM Plex Mono',monospace; position:relative; padding-bottom:2px; }
   .navlinks a:hover{ color:var(--ink); }
   .navlinks a:focus-visible, a:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+  .navlinks .ref{ color:var(--accent); border:1px solid var(--accent); padding:3px 8px; border-radius:2px; font-size:11px; }
 
-  @media (max-width:600px){ .navlinks{ display:none; } }
+  @media (max-width:680px){ .navlinks a:not(.ref){ display:none; } }
 
   /* ---------- HERO ---------- */
-  .hero{ padding:96px 0 72px; position:relative; }
+  .hero{ padding:88px 0 64px; position:relative; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:center; }
+  @media(max-width:820px){ .hero-grid{ grid-template-columns:1fr; } }
+
   .eyebrow{
-    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--mark);
-    letter-spacing:0.06em; margin-bottom:22px; display:flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--accent);
+    letter-spacing:0.06em; margin-bottom:20px; display:flex; align-items:center; gap:10px;
   }
-  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--mark); display:inline-block; }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--accent); display:inline-block; }
 
   h1.headline{
-    font-family:'Lora',serif; font-weight:700; font-size:clamp(40px,6vw,68px);
-    line-height:1.06; letter-spacing:-0.01em; max-width:820px;
+    font-family:'Fraunces',serif; font-weight:600; font-size:clamp(36px,5.2vw,58px);
+    line-height:1.1; letter-spacing:-0.01em; color:var(--ink);
   }
+  h1.headline .ln{ display:block; opacity:0; transform:translateY(14px); animation:lineIn .7s ease forwards; }
+  h1.headline .ln:nth-child(1){ animation-delay:.05s; }
+  h1.headline .ln:nth-child(2){ animation-delay:.2s; }
+  h1.headline .ln:nth-child(3){ animation-delay:.35s; }
+  @keyframes lineIn{ to{ opacity:1; transform:none; } }
   h1.headline em{
-    font-style:italic; color:var(--ink); position:relative; white-space:nowrap;
-  }
-  h1.headline em::after{
-    content:""; position:absolute; left:-2px; right:-2px; bottom:2px; height:9px;
-    background:rgba(162,51,40,0.18); z-index:-1;
+    font-style:italic; color:var(--accent);
   }
 
-  .sub{
-    margin-top:26px; font-size:18px; color:var(--slate); max-width:600px; font-weight:400;
-  }
+  .sub{ margin-top:24px; font-size:16.5px; color:var(--slate); max-width:520px; }
 
-  .hero-cta{ margin-top:38px; display:flex; gap:16px; flex-wrap:wrap; }
+  .hero-cta{ margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; }
   .btn{
-    display:inline-flex; align-items:center; gap:8px; padding:12px 22px; font-size:14px;
+    display:inline-flex; align-items:center; gap:8px; padding:12px 22px; font-size:13.5px;
     font-weight:600; text-decoration:none; border-radius:2px; transition:transform .15s ease, box-shadow .15s ease;
+    font-family:'IBM Plex Mono',monospace;
   }
   .btn-primary{ background:var(--ink); color:var(--paper); }
-  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 6px 0 rgba(31,58,95,0.18); }
-  .btn-ghost{ border:1px solid var(--charcoal); color:var(--charcoal); }
-  .btn-ghost:hover{ background:var(--charcoal); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 5px 0 rgba(19,41,75,0.2); }
+  .btn-ghost{ border:1px solid var(--ink); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--paper); }
 
-  /* editorial mark divider */
-  .mark-rule{ display:flex; align-items:center; gap:14px; margin:8px 0 0; }
-  .mark-rule .tag{
-    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--mark);
-    border:1px solid var(--mark); padding:2px 7px; border-radius:2px; letter-spacing:.04em;
-  }
+  /* schematic diagram */
+  .schematic{ width:100%; height:auto; }
+  .schematic .node-label{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; fill:var(--ink); }
+  .schematic .dim-label{ font-family:'IBM Plex Mono',monospace; font-size:9px; fill:var(--slate); }
 
-  section{ padding:64px 0; border-top:1px solid var(--rule); }
+  section{ padding:60px 0; border-top:1px solid var(--line); }
   .kicker{
-    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.08em;
-    color:var(--mark); text-transform:uppercase; margin-bottom:10px;
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.08em;
+    color:var(--accent); text-transform:uppercase; margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
   }
+  .kicker::before{ content:"§"; }
   h2.title{
-    font-family:'Lora',serif; font-size:clamp(26px,3.4vw,34px); font-weight:600; margin-bottom:28px;
-    max-width:640px;
+    font-family:'Fraunces',serif; font-size:clamp(24px,3.2vw,32px); font-weight:600; margin-bottom:26px;
+    max-width:640px; color:var(--ink);
   }
 
   /* ---------- ABOUT ---------- */
-  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:56px; }
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:52px; }
   @media(max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
-  .about-text p{ font-size:16px; color:#3a372f; margin-bottom:16px; max-width:56ch; }
+  .about-text p{ font-size:15.5px; color:#3a3f42; margin-bottom:16px; max-width:56ch; }
   .about-text strong{ color:var(--ink); }
 
-  .stat-list{ display:flex; flex-direction:column; gap:20px; }
-  .stat{ border-left:2px solid var(--mark); padding-left:16px; }
-  .stat .num{ font-family:'Lora',serif; font-weight:700; font-size:28px; color:var(--ink); }
-  .stat .lbl{ font-size:13px; color:var(--slate); margin-top:2px; }
+  .stat-list{ display:flex; flex-direction:column; gap:0; border:1px solid var(--ink); border-radius:2px; overflow:hidden; }
+  .stat{ padding:16px 18px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .stat:last-child{ border-bottom:none; }
+  .stat .num{ font-family:'Fraunces',serif; font-weight:600; font-size:22px; color:var(--ink); white-space:nowrap; }
+  .stat .lbl{ font-size:12.5px; color:var(--slate); text-align:right; }
 
   /* ---------- SKILLS ---------- */
-  .skill-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px 32px; }
-  @media(max-width:700px){ .skill-cols{ grid-template-columns:1fr 1fr; } }
-  @media(max-width:460px){ .skill-cols{ grid-template-columns:1fr; } }
+  .skill-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--ink); border-radius:2px; overflow:hidden; }
+  .skill-block{ padding:22px 22px; border-left:1px solid var(--line); }
+  .skill-block:first-child{ border-left:none; }
+  @media(max-width:700px){ .skill-cols{ grid-template-columns:1fr; } .skill-block{ border-left:none; border-top:1px solid var(--line); } .skill-block:first-child{ border-top:none; } }
   .skill-block h3{
-    font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase;
-    letter-spacing:.06em; color:var(--slate); margin-bottom:12px; padding-bottom:8px;
-    border-bottom:1px solid var(--rule);
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase;
+    letter-spacing:.06em; color:var(--accent); margin-bottom:14px;
   }
-  .skill-block ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
-  .skill-block li{ font-size:14.5px; color:var(--charcoal); position:relative; padding-left:16px; }
-  .skill-block li::before{ content:"—"; position:absolute; left:0; color:var(--mark); }
+  .skill-block ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .skill-block li{ font-size:14px; color:var(--charcoal); position:relative; padding-left:16px; }
+  .skill-block li::before{ content:"→"; position:absolute; left:0; color:var(--ink); }
 
-  /* ---------- EXPERIENCE ---------- */
-  .xp-item{ display:grid; grid-template-columns:180px 1fr; gap:24px; padding:22px 0; border-bottom:1px solid var(--rule); }
-  .xp-item:last-child{ border-bottom:none; }
-  @media(max-width:600px){ .xp-item{ grid-template-columns:1fr; gap:6px; } }
-  .xp-date{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--mark); padding-top:3px; }
-  .xp-role{ font-family:'Lora',serif; font-weight:600; font-size:19px; }
-  .xp-org{ font-size:14px; color:var(--slate); margin-bottom:10px; font-style:italic; }
+  /* ---------- EXPERIENCE (lab report cards) ---------- */
+  .xp-item{
+    position:relative; background:var(--card); border:1px dashed var(--ink);
+    border-radius:2px; padding:22px 24px; margin-bottom:18px;
+  }
+  .xp-item:last-child{ margin-bottom:0; }
+  .xp-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
+  .xp-role{ font-family:'Fraunces',serif; font-weight:600; font-size:18px; color:var(--ink); }
+  .xp-date{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--slate); border:1px solid var(--line); padding:3px 9px; border-radius:2px; white-space:nowrap; }
+  .xp-org{ font-size:13.5px; color:var(--slate); margin-bottom:12px; }
   .xp-item ul{ padding-left:18px; }
-  .xp-item li{ font-size:14.5px; color:#413e35; margin-bottom:5px; }
+  .xp-item li{ font-size:14px; color:#3a3f42; margin-bottom:6px; }
+  .xp-tag{
+    position:absolute; top:-10px; left:20px; background:var(--accent); color:var(--ink);
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.05em; text-transform:uppercase;
+    padding:3px 9px; border-radius:2px; font-weight:600;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
+    background:var(--card); border:1px solid var(--ink); border-radius:2px; padding:24px 26px;
+  }
+  .edu-deg{ font-family:'Fraunces',serif; font-weight:600; font-size:19px; color:var(--ink); }
+  .edu-org{ font-size:13.5px; color:var(--slate); margin-top:4px; }
+  .edu-score{ text-align:right; }
+  .edu-score .num{ font-family:'IBM Plex Mono',monospace; font-size:26px; color:var(--accent); font-weight:600; }
+  .edu-score .lbl{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--slate); text-transform:uppercase; letter-spacing:.04em; }
 
   /* ---------- PROJECTS ---------- */
-  .proj-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .proj-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
   @media(max-width:700px){ .proj-grid{ grid-template-columns:1fr; } }
   .proj-card{
-    border:1px solid var(--rule); background:var(--paper-dim); padding:26px;
-    border-radius:2px; display:flex; flex-direction:column; gap:12px;
-    transition:border-color .15s ease, transform .15s ease;
+    border:1px solid var(--ink); background:var(--card); padding:24px;
+    border-radius:2px; display:flex; flex-direction:column; gap:12px; position:relative;
+    transition:box-shadow .15s ease, transform .15s ease;
   }
-  .proj-card:hover{ border-color:var(--ink); transform:translateY(-3px); }
-  .proj-stack{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--mark); letter-spacing:.02em; }
-  .proj-card h3{ font-family:'Lora',serif; font-size:19px; font-weight:600; }
-  .proj-card p{ font-size:14px; color:var(--slate); flex-grow:1; }
+  .proj-card:hover{ box-shadow:4px 4px 0 var(--accent-soft); transform:translate(-2px,-2px); }
+  .proj-stack{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent); letter-spacing:.02em; }
+  .proj-card h3{ font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:var(--ink); }
+  .proj-card p{ font-size:13.5px; color:var(--slate); flex-grow:1; }
   .proj-link{
-    font-size:13px; font-weight:600; text-decoration:none; color:var(--ink);
-    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:600; text-decoration:none; color:var(--ink);
+    display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace;
   }
   .proj-link:hover{ text-decoration:underline; }
 
   /* ---------- CONTACT ---------- */
   .contact-box{
-    background:var(--ink); color:var(--paper); padding:56px 40px; border-radius:2px;
+    background:var(--ink); color:var(--paper); padding:52px 40px; border-radius:2px;
     display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;
+    position:relative; overflow:hidden;
   }
-  .contact-box h2{ font-family:'Lora',serif; font-size:clamp(24px,3vw,32px); max-width:420px; font-weight:600; }
-  .contact-links{ display:flex; flex-direction:column; gap:10px; font-size:15px; }
-  .contact-links a{ text-decoration:none; border-bottom:1px solid rgba(250,248,242,0.35); padding-bottom:1px; }
-  .contact-links a:hover{ border-color:var(--paper); }
+  .contact-box::before{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 40px),
+               repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 40px);
+    pointer-events:none;
+  }
+  .contact-box h2{ font-family:'Fraunces',serif; font-size:clamp(22px,2.8vw,30px); max-width:420px; font-weight:600; position:relative; }
+  .contact-links{ display:flex; flex-direction:column; gap:10px; font-size:14px; position:relative; font-family:'IBM Plex Mono',monospace; }
+  .contact-links a{ text-decoration:none; border-bottom:1px solid rgba(243,244,238,0.35); padding-bottom:1px; width:fit-content; }
+  .contact-links a:hover{ border-color:var(--accent); color:var(--accent); }
 
-  footer{ padding:30px 0 50px; text-align:center; font-size:12.5px; color:var(--slate); font-family:'JetBrains Mono',monospace; }
+  /* ---------- FOOTER: title block ---------- */
+  footer{ padding:0 0 50px; }
+  .title-block{
+    border:1px solid var(--ink); border-radius:2px; display:grid;
+    grid-template-columns:repeat(4,1fr); font-family:'IBM Plex Mono',monospace; font-size:11px;
+    margin-top:40px;
+  }
+  .title-block div{ padding:12px 16px; border-left:1px solid var(--line); }
+  .title-block div:first-child{ border-left:none; }
+  @media(max-width:600px){ .title-block{ grid-template-columns:1fr 1fr; } .title-block div:nth-child(3){ border-left:none; border-top:1px solid var(--line); } .title-block div:nth-child(4){ border-top:1px solid var(--line); } }
+  .title-block .k{ color:var(--slate); text-transform:uppercase; letter-spacing:.04em; font-size:9.5px; margin-bottom:4px; }
+  .title-block .v{ color:var(--ink); font-weight:600; }
 </style>
 </head>
 <body>
 
 <header>
   <nav class="wrap">
-    <div class="brand">Sardar Ahmed<span>.</span></div>
+    <div class="brand"><span class="dot"></span>Sardar Ahmed</div>
     <div class="navlinks">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
       <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+      <a class="ref" href="#contact">Contact</a>
     </div>
   </nav>
 </header>
 
 <section class="hero wrap" style="border-top:none;">
-  <div class="eyebrow">PORTFOLIO — WRITER / EDITOR / AI TRAINER</div>
-  <h1 class="headline">I edit for clarity.<br>I build for logic.<br>I train <em>models</em> to do both.</h1>
-  <p class="sub">Computer Science graduate and university instructor who writes, edits, and evaluates content for a living — and brings NLP, Python, and machine learning fluency to the job of teaching AI systems how language should work.</p>
-  <div class="hero-cta">
-    <a class="btn btn-primary" href="#projects">See the work</a>
-    <a class="btn btn-ghost" href="resume.pdf">Download résumé</a>
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">REF. SA-01 — LAB INSTRUCTOR / BS FINTECH — BUILDER</div>
+      <h1 class="headline">
+        <span class="ln">I run the lab.</span>
+        <span class="ln">I write the code.</span>
+        <span class="ln">I grade both for <em>precision</em>.</span>
+      </h1>
+      <p class="sub">Computer Science graduate and Lab Instructor teaching BS FinTech students at FAST School of Management Sciences — running Data Mining and Web Programming labs, and building applied projects across NLP, computer vision, and full-stack development in the hours between.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#projects">See the work ↓</a>
+        <a class="btn btn-ghost" href="resume.pdf">Download résumé</a>
+      </div>
+    </div>
+    <div>
+      <svg class="schematic" viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="338" height="298" fill="none" stroke="#C7CEC1" stroke-width="1"/>
+        <!-- nodes -->
+        <g>
+          <rect x="30" y="30" width="110" height="46" rx="2" fill="#FFFFFF" stroke="#13294B" stroke-width="1.3"/>
+          <text x="85" y="49" text-anchor="middle" class="node-label" font-weight="600">TEACH</text>
+          <text x="85" y="64" text-anchor="middle" class="dim-label">DATA MINING · WEB PROG</text>
+        </g>
+        <g>
+          <rect x="200" y="30" width="110" height="46" rx="2" fill="#FFFFFF" stroke="#13294B" stroke-width="1.3"/>
+          <text x="255" y="49" text-anchor="middle" class="node-label" font-weight="600">BUILD</text>
+          <text x="255" y="64" text-anchor="middle" class="dim-label">FLASK · FLUTTER · CV</text>
+        </g>
+        <g>
+          <rect x="115" y="130" width="110" height="46" rx="2" fill="#FFF7EA" stroke="#D98F1E" stroke-width="1.3"/>
+          <text x="170" y="149" text-anchor="middle" class="node-label" font-weight="600" fill="#13294B">EVALUATE</text>
+          <text x="170" y="164" text-anchor="middle" class="dim-label">GRADE · REVIEW · SHIP</text>
+        </g>
+        <g>
+          <rect x="65" y="222" width="210" height="46" rx="2" fill="#FFFFFF" stroke="#13294B" stroke-width="1.3"/>
+          <text x="170" y="241" text-anchor="middle" class="node-label" font-weight="600">STUDENTS &amp; SYSTEMS</text>
+          <text x="170" y="256" text-anchor="middle" class="dim-label">BS FINTECH COHORT</text>
+        </g>
+        <!-- connectors -->
+        <path d="M85 76 L85 100 L170 100 L170 130" fill="none" stroke="#5B6472" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="M255 76 L255 100 L170 100" fill="none" stroke="#5B6472" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="M170 176 L170 222" fill="none" stroke="#5B6472" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="170" cy="100" r="2.4" fill="#D98F1E"/>
+        <circle cx="170" cy="200" r="2.4" fill="#D98F1E"/>
+      </svg>
+    </div>
   </div>
 </section>
 
-<section id="about">
+<section id="about" class="reveal">
   <div class="wrap about-grid">
     <div class="about-text">
       <div class="kicker">About</div>
-      <h2 class="title">Where the red pen meets the codebase</h2>
-      <p>I've spent the last three years standing in front of university classrooms, turning dense technical material — data structures, machine learning, business programming — into writing and instruction that students can actually follow. That's the same muscle AI training work asks for: <strong>read closely, judge quality against a standard, and explain the fix clearly enough that someone (or something) else can apply it.</strong></p>
-      <p>My BS in Computer Science means I don't just evaluate writing about AI — I understand what's happening underneath it. I've built NLP pipelines, trained models, and shipped applications, so I can speak fluently with data scientists and machine learning engineers while keeping the writer's eye on tone, clarity, and voice.</p>
+      <h2 class="title">Where the lab bench meets the codebase</h2>
+      <p>I split my time between the front of a lab and my own IDE. As a Lab Instructor for BS FinTech students, I run hands-on sessions in Data Mining in Business and Web Programming — the same muscle applied work asks for: <strong>read closely, judge output against a standard, and explain the fix clearly enough that a student (or a model) can apply it.</strong></p>
+      <p>Before this I taught Data Structures &amp; Algorithms and Computer Organization at Salim Habib University, and computer science fundamentals at Beacons Light School. My BS in Computer Science from Sukkur IBA University means I don't just supervise labs — I've built the pipelines myself, from NLP scoring systems to computer-vision attendance tools.</p>
     </div>
     <div class="stat-list">
-      <div class="stat"><div class="num">3 yrs</div><div class="lbl">Teaching &amp; curriculum writing across three institutions</div></div>
-      <div class="stat"><div class="num">3</div><div class="lbl">Shipped projects spanning NLP, ML &amp; applied software</div></div>
-      <div class="stat"><div class="num">EN·UR·SD</div><div class="lbl">Fluent across English, Urdu, and Sindhi</div></div>
+      <div class="stat"><div class="lbl">Institutions taught at</div><div class="num">3</div></div>
+      <div class="stat"><div class="lbl">Shipped projects — NLP, CV &amp; full-stack</div><div class="num">4</div></div>
+      <div class="stat"><div class="lbl">Languages — English, Urdu, Sindhi</div><div class="num">EN·UR·SD</div></div>
     </div>
   </div>
 </section>
 
-<section id="skills">
+<section id="skills" class="reveal">
   <div class="wrap">
     <div class="kicker">Capabilities</div>
-    <h2 class="title">Editorial judgment, technical fluency</h2>
+    <h2 class="title">Classroom judgment, technical fluency</h2>
     <div class="skill-cols">
       <div class="skill-block">
-        <h3>Writing &amp; Editing</h3>
+        <h3>Teaching &amp; Curriculum</h3>
         <ul>
-          <li>Content editing &amp; proofreading</li>
-          <li>Editorial standards enforcement</li>
+          <li>Lab session design &amp; delivery</li>
+          <li>Assessment &amp; grading standards</li>
           <li>Technical &amp; instructional writing</li>
-          <li>Curriculum &amp; assessment design</li>
+          <li>Course documentation</li>
         </ul>
       </div>
       <div class="skill-block">
         <h3>AI &amp; Data</h3>
         <ul>
-          <li>AI content evaluation</li>
-          <li>NLP &amp; training dataset creation</li>
-          <li>Feedback interpretation</li>
-          <li>Machine learning fundamentals</li>
+          <li>NLP pipelines &amp; model training</li>
+          <li>Computer vision (OpenCV)</li>
+          <li>Data mining fundamentals</li>
+          <li>Applied machine learning</li>
         </ul>
       </div>
       <div class="skill-block">
-        <h3>Tools</h3>
+        <h3>Tools &amp; Stack</h3>
         <ul>
           <li>Python, Flask, TensorFlow</li>
-          <li>OpenCV, Firebase, Git</li>
+          <li>Flutter, Firebase, Git</li>
           <li>Power BI</li>
           <li>Remote collaboration tools</li>
         </ul>
@@ -242,71 +340,89 @@
   </div>
 </section>
 
-<section id="experience">
+<section id="experience" class="reveal">
   <div class="wrap">
     <div class="kicker">Experience</div>
-    <h2 class="title">Teaching is editing, at scale</h2>
+    <h2 class="title">Teaching is grading, at scale</h2>
 
     <div class="xp-item">
-      <div class="xp-date">01/2026 — Present</div>
-      <div>
-        <div class="xp-role">Instructor</div>
-        <div class="xp-org">Fast School of Management, Fast National University — Karachi</div>
-        <ul>
-          <li>Write and deliver business-oriented content on Data Mining, Web Programming, and Python for Business</li>
-          <li>Research current trends in data-driven writing and analytics to keep material relevant</li>
-          <li>Run iterative feedback cycles on student project work</li>
-        </ul>
+      <span class="xp-tag">Current</span>
+      <div class="xp-top">
+        <div class="xp-role">Lab Instructor — BS FinTech</div>
+        <div class="xp-date mono">01/2026 — Present</div>
       </div>
+      <div class="xp-org">FAST School of Management, FAST National University — Karachi</div>
+      <ul>
+        <li>Run practical lab sessions in Data Mining in Business and Web Programming for BS FinTech students</li>
+        <li>Design lab exercises and assessments that pair programming fundamentals with applied data problems</li>
+        <li>Run iterative feedback cycles on student project work</li>
+      </ul>
     </div>
 
     <div class="xp-item">
-      <div class="xp-date">08/2025 — 01/2026</div>
-      <div>
+      <div class="xp-top">
         <div class="xp-role">Junior Lecturer</div>
-        <div class="xp-org">Salim Habib University</div>
-        <ul>
-          <li>Developed course materials and written assessments across DSA, Computer Organization, and Applied ICT</li>
-          <li>Adapted technical content for both Computer Science and Pharmacy audiences</li>
-          <li>Applied consistent editorial and academic standards when grading written work</li>
-        </ul>
+        <div class="xp-date mono">08/2025 — 01/2026</div>
       </div>
+      <div class="xp-org">Salim Habib University</div>
+      <ul>
+        <li>Taught Data Structures &amp; Algorithms and Computer Organization &amp; Assembly Language</li>
+        <li>Developed course materials and written assessments across Computer Science and Pharmacy tracks</li>
+        <li>Applied consistent grading standards across cohorts</li>
+      </ul>
     </div>
 
     <div class="xp-item">
-      <div class="xp-date">01/2023 — 01/2024</div>
-      <div>
+      <div class="xp-top">
         <div class="xp-role">Computer Science Faculty</div>
-        <div class="xp-org">Beacons Light School</div>
-        <ul>
-          <li>Wrote and edited programming curricula and project-based assignments</li>
-          <li>Trained faculty on Computer-Based Testing, producing clear instructional documentation</li>
-        </ul>
+        <div class="xp-date mono">01/2023 — 01/2024</div>
+      </div>
+      <div class="xp-org">Beacons Light School</div>
+      <ul>
+        <li>Wrote and delivered programming curricula and project-based assignments</li>
+        <li>Trained faculty on Computer-Based Testing, producing instructional documentation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="wrap">
+    <div class="kicker">Education</div>
+    <h2 class="title">The credential behind the classroom</h2>
+    <div class="edu-card">
+      <div>
+        <div class="edu-deg">BS Computer Science</div>
+        <div class="edu-org">Sukkur IBA University</div>
+      </div>
+      <div class="edu-score">
+        <div class="num">3.00</div>
+        <div class="lbl">CGPA</div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="projects">
+<section id="projects" class="reveal">
   <div class="wrap">
     <div class="kicker">Selected Projects</div>
-    <h2 class="title">Where the writing gets applied</h2>
+    <h2 class="title">Where the teaching gets applied</h2>
     <div class="proj-grid">
       <div class="proj-card">
         <div class="proj-stack">PYTHON · FLASK · NLP · TENSORFLOW</div>
         <h3>Automated Essay Scoring</h3>
-        <p>An NLP pipeline and deep learning model that evaluates writing for grammar, coherence, and structure, generating automated feedback — the closest project to AI content evaluation work.</p>
+        <p>An NLP pipeline and deep learning model that evaluates writing for grammar, coherence, and structure, generating automated feedback.</p>
         <a class="proj-link" href="https://github.com/sardarahmedmk" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="proj-card">
         <div class="proj-stack">FLUTTER · FIREBASE</div>
         <h3>University Event Management System</h3>
-        <p>A campus-wide app for event registration with role-based access. Wrote the admin and user-facing content flows and documentation.</p>
+        <p>A campus-wide app for event registration with role-based access, covering admin and student-facing flows.</p>
         <a class="proj-link" href="https://github.com/sardarahmedmk" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
       <div class="proj-card">
         <div class="proj-stack">OPENCV · TENSORFLOW</div>
-        <h3>Online Attendance System</h3>
+        <h3>OpenCV Attendance System</h3>
         <p>Real-time facial recognition for attendance tracking, with documentation covering setup and use.</p>
         <a class="proj-link" href="https://github.com/sardarahmedmk" target="_blank" rel="noopener">View on GitHub →</a>
       </div>
@@ -320,21 +436,44 @@
   </div>
 </section>
 
-<section id="contact" style="border-bottom:none;">
+<section id="contact" class="reveal" style="border-bottom:none;">
   <div class="wrap">
     <div class="contact-box">
-      <h2>Let's talk about your next<br>writing / AI training role.</h2>
+      <h2>Let's talk about your next<br>lab instructor / faculty role.</h2>
       <div class="contact-links">
         <a href="mailto:sardar387malik@gmail.com">sardar387malik@gmail.com</a>
         <a href="tel:+923081601969">+92-308-1601969</a>
         <a href="https://github.com/sardarahmedmk" target="_blank" rel="noopener">github.com/sardarahmedmk</a>
-        <a href="https://linkedin.com/in/sardar-ahmed" target="_blank" rel="noopener">linkedin.com/in/sardar-ahmed</a>
+        <a href="https://www.linkedin.com/in/sardarahmedmalik" target="_blank" rel="noopener">linkedin.com/in/sardarahmedmalik</a>
       </div>
+    </div>
+
+    <div class="title-block">
+      <div><div class="k">Location</div><div class="v">Karachi, Pakistan</div></div>
+      <div><div class="k">Status</div><div class="v">Remote-Ready</div></div>
+      <div><div class="k">Portfolio</div><div class="v">sardarahmedmk.github.io</div></div>
+      <div><div class="k">Rev.</div><div class="v mono">2026.08</div></div>
     </div>
   </div>
 </section>
 
-<footer>Karachi, Pakistan — Remote-Ready — Built &amp; maintained by Sardar Ahmed</footer>
+<footer class="wrap mono" style="text-align:center; color:var(--slate); font-size:12px; padding-top:6px;">
+  Drawn &amp; maintained by Sardar Ahmed
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold:0.12 });
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(el=>el.classList.add('in'));
+  }
+</script>
 
 </body>
 </html>
